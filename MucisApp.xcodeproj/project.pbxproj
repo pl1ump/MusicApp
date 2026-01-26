@@ -11,6 +11,7 @@
 		F3A76DE52F251C81008D720F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3A76DE42F251C81008D720F /* ContentView.swift */; };
 		F3A76DE72F251C82008D720F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F3A76DE62F251C82008D720F /* Assets.xcassets */; };
 		F3A76DEA2F251C82008D720F /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F3A76DE92F251C82008D720F /* Preview Assets.xcassets */; };
+		F3F5E8B92F27711E00256010 /* ITunesService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F5E8B82F27711E00256010 /* ITunesService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +20,7 @@
 		F3A76DE42F251C81008D720F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		F3A76DE62F251C82008D720F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F3A76DE92F251C82008D720F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		F3F5E8B82F27711E00256010 /* ITunesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ITunesService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -51,6 +53,10 @@
 		F3A76DE12F251C81008D720F /* MucisApp */ = {
 			isa = PBXGroup;
 			children = (
+				F3F5E8B62F276C2500256010 /* Services */,
+				F3F5E8B52F276C1B00256010 /* Model */,
+				F3F5E8B42F276C1500256010 /* ViewModel */,
+				F3F5E8B32F276C0B00256010 /* View */,
 				F3A76DE22F251C81008D720F /* MucisAppApp.swift */,
 				F3A76DE42F251C81008D720F /* ContentView.swift */,
 				F3A76DE62F251C82008D720F /* Assets.xcassets */,
@@ -65,6 +71,43 @@
 				F3A76DE92F251C82008D720F /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		F3F5E8B32F276C0B00256010 /* View */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		F3F5E8B42F276C1500256010 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		F3F5E8B52F276C1B00256010 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		F3F5E8B62F276C2500256010 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F3F5E8B72F2770F200256010 /* NetworkManager */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		F3F5E8B72F2770F200256010 /* NetworkManager */ = {
+			isa = PBXGroup;
+			children = (
+				F3F5E8B82F27711E00256010 /* ITunesService.swift */,
+			);
+			path = NetworkManager;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -138,6 +181,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F3A76DE52F251C81008D720F /* ContentView.swift in Sources */,
+				F3F5E8B92F27711E00256010 /* ITunesService.swift in Sources */,
 				F3A76DE32F251C81008D720F /* MucisAppApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
