@@ -11,7 +11,11 @@
 		F3A76DE52F251C81008D720F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3A76DE42F251C81008D720F /* ContentView.swift */; };
 		F3A76DE72F251C82008D720F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F3A76DE62F251C82008D720F /* Assets.xcassets */; };
 		F3A76DEA2F251C82008D720F /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F3A76DE92F251C82008D720F /* Preview Assets.xcassets */; };
+		F3D1D8532F28E83D0035B443 /* NetworkConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D1D8522F28E83D0035B443 /* NetworkConfig.swift */; };
+		F3D1D8552F28EA830035B443 /* ITunesEndPoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D1D8542F28EA830035B443 /* ITunesEndPoints.swift */; };
 		F3F5E8B92F27711E00256010 /* ITunesService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F5E8B82F27711E00256010 /* ITunesService.swift */; };
+		F3F5E8BB2F2773A600256010 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F5E8BA2F2773A600256010 /* AppModel.swift */; };
+		F3F5E8BD2F2774D900256010 /* NetworkErrors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F5E8BC2F2774D900256010 /* NetworkErrors.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -20,7 +24,11 @@
 		F3A76DE42F251C81008D720F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		F3A76DE62F251C82008D720F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F3A76DE92F251C82008D720F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		F3D1D8522F28E83D0035B443 /* NetworkConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkConfig.swift; sourceTree = "<group>"; };
+		F3D1D8542F28EA830035B443 /* ITunesEndPoints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ITunesEndPoints.swift; sourceTree = "<group>"; };
 		F3F5E8B82F27711E00256010 /* ITunesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ITunesService.swift; sourceTree = "<group>"; };
+		F3F5E8BA2F2773A600256010 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		F3F5E8BC2F2774D900256010 /* NetworkErrors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkErrors.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,6 +98,7 @@
 		F3F5E8B52F276C1B00256010 /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				F3F5E8BA2F2773A600256010 /* AppModel.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -106,6 +115,9 @@
 			isa = PBXGroup;
 			children = (
 				F3F5E8B82F27711E00256010 /* ITunesService.swift */,
+				F3F5E8BC2F2774D900256010 /* NetworkErrors.swift */,
+				F3D1D8522F28E83D0035B443 /* NetworkConfig.swift */,
+				F3D1D8542F28EA830035B443 /* ITunesEndPoints.swift */,
 			);
 			path = NetworkManager;
 			sourceTree = "<group>";
@@ -182,7 +194,11 @@
 			files = (
 				F3A76DE52F251C81008D720F /* ContentView.swift in Sources */,
 				F3F5E8B92F27711E00256010 /* ITunesService.swift in Sources */,
+				F3D1D8532F28E83D0035B443 /* NetworkConfig.swift in Sources */,
+				F3F5E8BD2F2774D900256010 /* NetworkErrors.swift in Sources */,
 				F3A76DE32F251C81008D720F /* MucisAppApp.swift in Sources */,
+				F3F5E8BB2F2773A600256010 /* AppModel.swift in Sources */,
+				F3D1D8552F28EA830035B443 /* ITunesEndPoints.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
