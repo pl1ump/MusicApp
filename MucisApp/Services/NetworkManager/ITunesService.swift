@@ -1,5 +1,5 @@
 import Foundation
-class ITunesService {
+final class ITunesService: ITunesServiceProtocol {
     
     private let session: URLSession
     init(session: URLSession = .shared) {
