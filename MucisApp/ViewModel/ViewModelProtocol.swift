@@ -1,0 +1,14 @@
+import Foundation
+@MainActor
+
+protocol SearchSongViewModelProtocol: ObservableObject {
+    
+    var songs: [Song] { get }
+    var isLoading: Bool { get }
+    var errorMessage: String? { get }
+    
+    func search(keyword: String)
+    func toggleLike(song: Song)
+    func isLiked(song: Song) -> Bool
+  
+}
