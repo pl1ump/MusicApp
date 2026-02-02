@@ -1,15 +1,12 @@
-//
-//  ContentView.swift
-//  MucisApp
-//
-//  Created by Vladick  on 24/01/2026.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var player = PlayerService()
+    private let repository = ITunesSongRepository(service: ITunesService())
     var body: some View {
-        SearchSongsView(viewModel: SearchSongViewModel(repository: ITunesSongRepository(service: ITunesService())))
+        let viewModel = SearchSongViewModel(repository: repository, player: player)
+        SearchSongsView(viewModel: viewModel)
+            .environmentObject(player)
     }
 }
 

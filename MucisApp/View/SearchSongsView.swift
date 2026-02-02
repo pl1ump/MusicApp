@@ -4,6 +4,9 @@ struct SearchSongsView<ViewModel: SearchSongViewModelProtocol>: View {
     @StateObject private var viewModel: ViewModel
     @State private var searchText: String = ""
     
+    @EnvironmentObject var player: PlayerService
+    
+    
     init(viewModel: ViewModel) {
         _viewModel = StateObject(wrappedValue: viewModel)
     }
@@ -21,10 +24,22 @@ struct SearchSongsView<ViewModel: SearchSongViewModelProtocol>: View {
             }
             
             List(viewModel.songs) { song in
-                SongRowView(song: song,
-                            isLiked: viewModel.isLiked(song: song),
-                            onLikeTap: { viewModel.toggleLike(song: song)
-                })
+                
+                    SongRowView(song: song,
+                                isLiked: viewModel.isLiked(song: song),
+                                onLikeTap: {
+                        viewModel.toggleLike(song: song)
+                    }, onPlayTap: {
+                        viewModel.play(song: song)
+                    },
+                                currentSong: player.currentSong,
+                                isPlaying: player.isPlaying
+                    )
+                    if player.currentSong?.id == song.id  {
+                        AudioProgressBarView(currentTime: player.currentTime, duration: player.duration)
+                            .padding(.vertical, 6)
+                    }
+                
             }
             .listStyle(.plain)
             
@@ -33,8 +48,8 @@ struct SearchSongsView<ViewModel: SearchSongViewModelProtocol>: View {
         .background(Color(.white))
         .ignoresSafeArea(edges: .bottom)
     }
-} //https://chatgpt.com/s/t_697b5a5de77481918e42df341ec9c848
+}
 
 #Preview {
-    SearchSongsView(viewModel: SearchSongViewModel(repository: ITunesSongRepository(service: ITunesService())))
+    SearchSongsView(viewModel: SearchSongViewModel(repository: ITunesSongRepository(service: ITunesService()), player: PlayerService()))
 }
