@@ -8,9 +8,11 @@ final class SearchSongViewModel: SearchSongViewModelProtocol {
     @Published var errorMessage: String?
     
     private let repository: SongRepo
+    let player: PlayerService
     
-    init (repository: SongRepo) {
+    init (repository: SongRepo, player: PlayerService) {
         self.repository = repository
+       self.player = player
     }
     
     func search(keyword: String) {
@@ -44,5 +46,18 @@ final class SearchSongViewModel: SearchSongViewModelProtocol {
     func isLiked(song: Song) -> Bool {
             repository.isLiked(song: song)
         }
+   
+    func play(song: Song) {
+        player.play(song: song)
+    }
+    
+    func stopPlayback() {
+        player.stop()
+    }
+    
+    func togglePlayPause() {
+        player.togglePausePlay()
+    }
+    
     
 }

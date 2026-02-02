@@ -10,5 +10,10 @@ protocol SearchSongViewModelProtocol: ObservableObject {
     func search(keyword: String)
     func toggleLike(song: Song)
     func isLiked(song: Song) -> Bool
+    
+    func play(song: Song)
+    func stopPlayback()
+    func togglePlayPause()
+     
   
 }
