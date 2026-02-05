@@ -3,6 +3,7 @@ import SwiftUI
 struct SearchSongsView<ViewModel: SearchSongViewModelProtocol>: View {
     @StateObject private var viewModel: ViewModel
     @State private var searchText: String = ""
+    @State private var isPlayerPresented = false
     
     @EnvironmentObject var player: PlayerService
     
@@ -11,39 +12,12 @@ struct SearchSongsView<ViewModel: SearchSongViewModelProtocol>: View {
         _viewModel = StateObject(wrappedValue: viewModel)
     }
     var body: some View {
-        VStack {
-            TextField("Search song", text: $searchText)
-                .textFieldStyle(.roundedBorder)
-                .padding()
-                .onSubmit {
-                    viewModel.search(keyword: searchText)
-                }
-            
-            if viewModel.isLoading {
-                ProgressView()
+        content
+        .sheet(isPresented: $isPlayerPresented) {
+            if let currentSong = player.currentSong {
+                SongDetailView(song: currentSong)
+                    .environmentObject(player)
             }
-            
-            List(viewModel.songs) { song in
-                
-                    SongRowView(song: song,
-                                isLiked: viewModel.isLiked(song: song),
-                                onLikeTap: {
-                        viewModel.toggleLike(song: song)
-                    }, onPlayTap: {
-                        viewModel.play(song: song)
-                    },
-                                currentSong: player.currentSong,
-                                isPlaying: player.isPlaying
-                    )
-                    if player.currentSong?.id == song.id  {
-                        AudioProgressBarView(currentTime: player.currentTime, duration: player.duration)
-                            .padding(.vertical, 6)
-                    }
-                
-            }
-            .listStyle(.plain)
-            
-            Spacer()
         }
         .background(Color(.white))
         .ignoresSafeArea(edges: .bottom)
@@ -51,5 +25,64 @@ struct SearchSongsView<ViewModel: SearchSongViewModelProtocol>: View {
 }
 
 #Preview {
-    SearchSongsView(viewModel: SearchSongViewModel(repository: ITunesSongRepository(service: ITunesService()), player: PlayerService()))
+    let player = PlayerService()
+    
+   return SearchSongsView(viewModel: SearchSongViewModel(repository: ITunesSongRepository(service: ITunesService()), player: player))
+        .environmentObject(player)
+}
+
+private extension SearchSongsView {
+    var content: some View {
+        VStack {
+            searchTextField
+            loadingView
+            songsList
+        }
+    }
+}
+
+private extension SearchSongsView {
+    var searchTextField: some View {
+        TextField("Search song", text: $searchText)
+            .textFieldStyle(.roundedBorder)
+            .padding()
+            .onSubmit {
+                viewModel.search(keyword: searchText)
+            }
+    }
+}
+
+private extension SearchSongsView {
+    @ViewBuilder
+    var loadingView: some View {
+        VStack(spacing: 8) {
+            if viewModel.isLoading {
+                ProgressView()
+                Text("Songs is loading")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+private extension SearchSongsView {
+    var songsList: some View {
+        List(viewModel.songs) { song in
+            
+            SongRowView(song: song,
+                        isLiked: viewModel.isLiked(song: song),
+                        onLikeTap: {
+                viewModel.toggleLike(song: song)
+            }, onPlayTap: {
+                viewModel.play(song: song)
+                isPlayerPresented = true
+            },
+                        currentSong: player.currentSong,
+                        isPlaying: player.isPlaying
+            )
+            
+        }
+        .listStyle(.plain)
+    }
 }

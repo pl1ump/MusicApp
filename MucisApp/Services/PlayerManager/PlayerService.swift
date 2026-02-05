@@ -3,7 +3,7 @@ import Combine
 import AVFoundation
 
 @MainActor
-final class PlayerService: ObservableObject {
+final class PlayerService: ObservableObject, PlayerControlling {
     
     @Published var currentSong: Song?
     @Published var isPlaying = false

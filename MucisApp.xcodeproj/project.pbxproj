@@ -11,6 +11,7 @@
 		F3502BF32F2B879D0082CC40 /* SearchSongsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3502BF22F2B879D0082CC40 /* SearchSongsView.swift */; };
 		F3654E362F2BCA26000AFE84 /* SongRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3654E352F2BCA26000AFE84 /* SongRowView.swift */; };
 		F37D341B2F30DCDC005935AE /* AudioProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F37D341A2F30DCDC005935AE /* AudioProgressBarView.swift */; };
+		F37D341D2F313A0C005935AE /* SongDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F37D341C2F313A0C005935AE /* SongDetailView.swift */; };
 		F3A76DE32F251C81008D720F /* MucisAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3A76DE22F251C81008D720F /* MucisAppApp.swift */; };
 		F3A76DE52F251C81008D720F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3A76DE42F251C81008D720F /* ContentView.swift */; };
 		F3A76DE72F251C82008D720F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F3A76DE62F251C82008D720F /* Assets.xcassets */; };
@@ -25,6 +26,7 @@
 		F3F5E8B92F27711E00256010 /* ITunesService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F5E8B82F27711E00256010 /* ITunesService.swift */; };
 		F3F5E8BB2F2773A600256010 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F5E8BA2F2773A600256010 /* AppModel.swift */; };
 		F3F5E8BD2F2774D900256010 /* NetworkErrors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F5E8BC2F2774D900256010 /* NetworkErrors.swift */; };
+		F3FF3E9E2F34D76400C62606 /* PlayerControlling.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FF3E9D2F34D76400C62606 /* PlayerControlling.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +34,7 @@
 		F3502BF22F2B879D0082CC40 /* SearchSongsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchSongsView.swift; sourceTree = "<group>"; };
 		F3654E352F2BCA26000AFE84 /* SongRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRowView.swift; sourceTree = "<group>"; };
 		F37D341A2F30DCDC005935AE /* AudioProgressBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioProgressBarView.swift; sourceTree = "<group>"; };
+		F37D341C2F313A0C005935AE /* SongDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongDetailView.swift; sourceTree = "<group>"; };
 		F3A76DDF2F251C81008D720F /* MucisApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MucisApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F3A76DE22F251C81008D720F /* MucisAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MucisAppApp.swift; sourceTree = "<group>"; };
 		F3A76DE42F251C81008D720F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -47,6 +50,7 @@
 		F3F5E8B82F27711E00256010 /* ITunesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ITunesService.swift; sourceTree = "<group>"; };
 		F3F5E8BA2F2773A600256010 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		F3F5E8BC2F2774D900256010 /* NetworkErrors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkErrors.swift; sourceTree = "<group>"; };
+		F3FF3E9D2F34D76400C62606 /* PlayerControlling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControlling.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -113,6 +117,7 @@
 			isa = PBXGroup;
 			children = (
 				F3E1DACA2F2E254400050EB6 /* PlayerService.swift */,
+				F3FF3E9D2F34D76400C62606 /* PlayerControlling.swift */,
 			);
 			path = PlayerManager;
 			sourceTree = "<group>";
@@ -123,6 +128,7 @@
 				F3502BF22F2B879D0082CC40 /* SearchSongsView.swift */,
 				F3654E352F2BCA26000AFE84 /* SongRowView.swift */,
 				F37D341A2F30DCDC005935AE /* AudioProgressBarView.swift */,
+				F37D341C2F313A0C005935AE /* SongDetailView.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -248,8 +254,10 @@
 				F3502BF12F2B78EF0082CC40 /* ViewModelProtocol.swift in Sources */,
 				F3BF23932F2A5343008C0252 /* ITunesServiceProtocol.swift in Sources */,
 				F37D341B2F30DCDC005935AE /* AudioProgressBarView.swift in Sources */,
+				F37D341D2F313A0C005935AE /* SongDetailView.swift in Sources */,
 				F3BF238E2F2A4C9F008C0252 /* SongRepo.swift in Sources */,
 				F3654E362F2BCA26000AFE84 /* SongRowView.swift in Sources */,
+				F3FF3E9E2F34D76400C62606 /* PlayerControlling.swift in Sources */,
 				F3D1D8552F28EA830035B443 /* ITunesEndPoints.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

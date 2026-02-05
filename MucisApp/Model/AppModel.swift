@@ -26,3 +26,13 @@ extension Song {
         trackTimeMillis: 2000
     )
 }
+
+extension Song {
+    func artworkURL(size: Int) -> URL? {
+        guard let artworkUrl100 else { return nil }
+        let urlString = artworkUrl100
+            .replacingOccurrences(of: "100x100bb.jpg",
+                                  with: "\(size)x\(size)bb.jpg")
+        return URL(string: urlString)
+    }
+}
