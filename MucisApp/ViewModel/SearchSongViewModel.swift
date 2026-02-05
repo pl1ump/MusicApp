@@ -8,9 +8,9 @@ final class SearchSongViewModel: SearchSongViewModelProtocol {
     @Published var errorMessage: String?
     
     private let repository: SongRepo
-    let player: PlayerService
+    private let player: PlayerControlling
     
-    init (repository: SongRepo, player: PlayerService) {
+    init (repository: SongRepo, player: PlayerControlling) {
         self.repository = repository
        self.player = player
     }
