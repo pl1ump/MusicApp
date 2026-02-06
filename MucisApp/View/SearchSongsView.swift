@@ -12,7 +12,12 @@ struct SearchSongsView<ViewModel: SearchSongViewModelProtocol>: View {
         _viewModel = StateObject(wrappedValue: viewModel)
     }
     var body: some View {
-        content
+        ZStack(alignment: .bottom) {
+            content
+            
+        }
+        .safeAreaInset(edge: .bottom) {
+            miniPlayer }
         .sheet(isPresented: $isPlayerPresented) {
             if let currentSong = player.currentSong {
                 SongDetailView(song: currentSong)
@@ -20,7 +25,6 @@ struct SearchSongsView<ViewModel: SearchSongViewModelProtocol>: View {
             }
         }
         .background(Color(.white))
-        .ignoresSafeArea(edges: .bottom)
     }
 }
 
@@ -84,5 +88,24 @@ private extension SearchSongsView {
             
         }
         .listStyle(.plain)
+    }
+}
+
+private extension SearchSongsView {
+    @ViewBuilder
+    var miniPlayer: some View {
+        if let currentSong = player.currentSong, !isPlayerPresented {
+                    MiniPlayerView(
+                        artist: currentSong.artistName,
+                        track: currentSong.trackName,
+                        artWorkURL: currentSong.artworkURL(size: 60),
+                        isPlaying: player.isPlaying,
+                        currentTime: player.currentTime,
+                        duration: player.duration,
+                        onTap: { isPlayerPresented = true },
+                        onPlayPauseToggle: { player.togglePausePlay() }
+                    )
+                    .transition(.move(edge: .bottom))
+                }
     }
 }

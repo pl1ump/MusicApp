@@ -11,7 +11,7 @@ struct SongDetailView: View {
             
             Spacer()
             
-            trackImageView
+            detailImage
             
             titleSection
             
@@ -30,44 +30,12 @@ struct SongDetailView: View {
         .environmentObject(PlayerService())
 }
 
-
 private extension SongDetailView {
-    var trackImageView: some View {
-        ZStack {
-            if let url = song.artworkURL(size: 600){
-                
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .empty:
-                        ProgressView()
-                        
-                    case .success(let image):
-                        image
-                            .resizable()
-                            .scaledToFill()
-                        
-                    case .failure:
-                        placeholder
-                        
-                    @unknown default:
-                        placeholder
-                    }
-                }
-                
-            } else {
-                placeholder
-            }
-        }
-        .frame(width: (UIScreen.main.bounds.width * 0.8),
-               height: UIScreen.main.bounds.width * 0.8)
-        .cornerRadius(16)
-        .clipped()
-        
-    }
-    var placeholder: some View {
-        Color.gray.opacity(0.3)
+    var detailImage: some View {
+        ArtWorkItem(url: song.artworkURL(size: 600), size: UIScreen.main.bounds.width * 0.8, cornerRadius: 16)
     }
 }
+
 
 private extension SongDetailView {
     func timeString(from seconds: Double) -> String {

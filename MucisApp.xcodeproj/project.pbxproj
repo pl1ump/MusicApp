@@ -27,6 +27,8 @@
 		F3F5E8BB2F2773A600256010 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F5E8BA2F2773A600256010 /* AppModel.swift */; };
 		F3F5E8BD2F2774D900256010 /* NetworkErrors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F5E8BC2F2774D900256010 /* NetworkErrors.swift */; };
 		F3FF3E9E2F34D76400C62606 /* PlayerControlling.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FF3E9D2F34D76400C62606 /* PlayerControlling.swift */; };
+		F3FF3EA02F35195E00C62606 /* MiniPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FF3E9F2F35195E00C62606 /* MiniPlayerView.swift */; };
+		F3FF3EA22F351D0600C62606 /* ArtWorkItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FF3EA12F351D0600C62606 /* ArtWorkItem.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -51,6 +53,8 @@
 		F3F5E8BA2F2773A600256010 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		F3F5E8BC2F2774D900256010 /* NetworkErrors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkErrors.swift; sourceTree = "<group>"; };
 		F3FF3E9D2F34D76400C62606 /* PlayerControlling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControlling.swift; sourceTree = "<group>"; };
+		F3FF3E9F2F35195E00C62606 /* MiniPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayerView.swift; sourceTree = "<group>"; };
+		F3FF3EA12F351D0600C62606 /* ArtWorkItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtWorkItem.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -129,6 +133,8 @@
 				F3654E352F2BCA26000AFE84 /* SongRowView.swift */,
 				F37D341A2F30DCDC005935AE /* AudioProgressBarView.swift */,
 				F37D341C2F313A0C005935AE /* SongDetailView.swift */,
+				F3FF3E9F2F35195E00C62606 /* MiniPlayerView.swift */,
+				F3FF3EA12F351D0600C62606 /* ArtWorkItem.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -255,8 +261,10 @@
 				F3BF23932F2A5343008C0252 /* ITunesServiceProtocol.swift in Sources */,
 				F37D341B2F30DCDC005935AE /* AudioProgressBarView.swift in Sources */,
 				F37D341D2F313A0C005935AE /* SongDetailView.swift in Sources */,
+				F3FF3EA02F35195E00C62606 /* MiniPlayerView.swift in Sources */,
 				F3BF238E2F2A4C9F008C0252 /* SongRepo.swift in Sources */,
 				F3654E362F2BCA26000AFE84 /* SongRowView.swift in Sources */,
+				F3FF3EA22F351D0600C62606 /* ArtWorkItem.swift in Sources */,
 				F3FF3E9E2F34D76400C62606 /* PlayerControlling.swift in Sources */,
 				F3D1D8552F28EA830035B443 /* ITunesEndPoints.swift in Sources */,
 			);
