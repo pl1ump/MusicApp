@@ -11,7 +11,7 @@ struct SongRowView: View {
     
     var body: some View {
         HStack(spacing: 12) {
-            trackImageView
+            ArtWorkItem(url: song.artworkUrl100.flatMap(URL.init), size: 60, cornerRadius: 8)
             VStack(alignment: .leading, spacing: 4) {
                 Text(song.trackName)
                     .font(.headline)
@@ -45,45 +45,6 @@ struct SongRowView: View {
             onPlayTap()
         }
          
-    }
-}
-
-
-private extension SongRowView {
-    var trackImageView: some View {
-        ZStack {
-            if let songImage = song.artworkUrl100,
-               let url = URL(string: songImage) {
-                
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .empty:
-                        ProgressView()
-                        
-                    case .success(let image):
-                        image
-                            .resizable()
-                            .scaledToFill()
-                        
-                    case .failure:
-                        placeholder
-                        
-                    @unknown default:
-                        placeholder
-                    }
-                }
-                
-            } else {
-                placeholder
-            }
-        }
-        .frame(width: 60, height: 60)
-        .cornerRadius(8)
-        .clipped()
-        
-    }
-    var placeholder: some View {
-        Color.gray.opacity(0.3)
     }
 }
 
