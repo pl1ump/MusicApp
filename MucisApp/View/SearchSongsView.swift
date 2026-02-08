@@ -14,6 +14,7 @@ struct SearchSongsView<ViewModel: SearchSongViewModelProtocol>: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             content
+                .disabled(viewModel.isLoading)
             
         }
         .safeAreaInset(edge: .bottom) {
@@ -22,6 +23,7 @@ struct SearchSongsView<ViewModel: SearchSongViewModelProtocol>: View {
             if let currentSong = player.currentSong {
                 SongDetailView(song: currentSong)
                     .environmentObject(player)
+                    .interactiveDismissDisabled(true)
             }
         }
         .background(Color(.white))

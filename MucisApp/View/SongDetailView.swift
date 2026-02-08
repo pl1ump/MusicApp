@@ -5,6 +5,7 @@ struct SongDetailView: View {
     @Environment(\.dismiss) private var dismiss
     
     let song: Song
+    @State private var dragOffset: CGFloat = 0
     var body: some View {
         VStack(spacing: 24) {
             header
@@ -22,6 +23,29 @@ struct SongDetailView: View {
             Spacer()
         }
         .background(Color(.systemBackground))
+        .offset(y: max(0, dragOffset))
+        .gesture(
+        DragGesture()
+            .onChanged { value in
+                if value.translation.height > 0 {
+                    dragOffset = value.translation.height
+                }
+            }
+            .onEnded { value in
+                if value.translation.height > 100 {
+                    withAnimation(.easeOut(duration: 0.15)) {
+                            dragOffset = 600 
+                        }
+                    dismiss()
+                } else {
+                    withAnimation(.spring()) {
+                        dragOffset = 0
+                    }
+                }
+            })
+        .onDisappear {
+            dragOffset = 0
+        }
     }
 }
 

@@ -5,6 +5,10 @@ import AVFoundation
 @MainActor
 final class PlayerService: ObservableObject, PlayerControlling {
     
+    init() {
+        configureAudioSession()
+    }
+    
     @Published var currentSong: Song?
     @Published var isPlaying = false
     @Published var currentTime: Double = 0
@@ -12,6 +16,16 @@ final class PlayerService: ObservableObject, PlayerControlling {
     
     private var player: AVPlayer?
     private var timeObserver: Any?
+    
+    private func configureAudioSession() {
+            do {
+                let session = AVAudioSession.sharedInstance()
+                try session.setCategory(.playback, mode: .default)
+                try session.setActive(true)
+            } catch {
+                print("Audio session error:", error)
+            }
+        }
     
     func play(song: Song) {
         
