@@ -14,11 +14,16 @@ struct RootView: View {
             SearchSongsView(viewModel: SearchSongViewModel(repository: repository, player: player))
                 .tabItem {
                     Label("Search", systemImage: "magnifyingglass") }
+            
+            LikesView(viewModel: LikesViewModel(repository: repository, player: player))
+                .tabItem {
+                    Label("Library", systemImage: "heart.fill")
+                }
         }
     }
 }
 
-/*
+
 #Preview {
     let repository = ITunesSongRepository(service: ITunesService())
     let player = PlayerService()
@@ -26,5 +31,5 @@ struct RootView: View {
         .environmentObject(player)
     
 }
- */
+ 
 

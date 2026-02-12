@@ -81,9 +81,21 @@ private extension SearchSongsView {
                         isLiked: viewModel.isLiked(song: song),
                         onLikeTap: {
                 viewModel.toggleLike(song: song)
-            }, onPlayTap: {
-                viewModel.play(song: song)
+            }, onRowTap: {
+                let isSameSong = player.currentSong?.id == song.id
+                if !isSameSong {
+                    viewModel.play(song: song)
+                } else if !player.isPlaying {
+                    player.togglePausePlay()
+                }
                 isPlayerPresented = true
+                
+            }, onPauseButtonTap: {
+                if player.currentSong?.id == song.id {
+                    player.togglePausePlay()
+                } else {
+                    viewModel.play(song: song)
+                }
             },
                         currentSong: player.currentSong,
                         isPlaying: player.isPlaying

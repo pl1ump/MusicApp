@@ -4,58 +4,70 @@ struct SongRowView: View {
     let song: Song
     let isLiked: Bool
     let onLikeTap: () -> Void
-    let onPlayTap: () -> Void
+    let onRowTap: () -> Void
+    let onPauseButtonTap: () -> Void
     let currentSong: Song?
     let isPlaying: Bool
-     
+    
     
     var body: some View {
-        HStack(spacing: 12) {
-            ArtWorkItem(url: song.artworkUrl100.flatMap(URL.init), size: 60, cornerRadius: 8)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(song.trackName)
-                    .font(.headline)
-                Text(song.artistName)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-            .foregroundColor(currentSong?.id == song.id ? .blue : .primary)
-            
-            Spacer()
-            
-            Button {
-                onLikeTap()
-            } label: {
-                Image(systemName: isLiked ? "heart.fill" : "heart")
-                    .foregroundColor(isLiked ? .red : .gray)
-                    .font(.system(size: 20))
-                    .animation(.easeInOut(duration: 0.2), value: isLiked)
+        ZStack {
+            Button(action: onRowTap) {
+                HStack(spacing: 12) {
+                    ArtWorkItem(url: song.artworkUrl100.flatMap(URL.init), size: 60, cornerRadius: 8)
+                    
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(song.trackName).font(.headline)
+                        Text(song.artistName)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .foregroundColor(currentSong?.id == song.id ? .blue : .primary)
+                    
+                    Spacer()
+                    
+                    
+                    Color.clear.frame(width: currentSong?.id == song.id ? 72 : 36, height: 1)
+                }
+                .padding(.vertical, 6)
             }
             .buttonStyle(.plain)
-           if currentSong?.id == song.id {
-                            Image(systemName: isPlaying ? "pause.circle.fill" : "play.circle.fill")
-                                .foregroundColor(.blue)
-                                .font(.system(size: 24))
-                        }
-            
+          
+            HStack(spacing: 12) {
+                Spacer()
+                
+                Button(action: onLikeTap) {
+                    Image(systemName: isLiked ? "heart.fill" : "heart")
+                        .foregroundColor(isLiked ? .red : .gray)
+                        .font(.system(size: 20))
+                        .animation(.easeInOut(duration: 0.2), value: isLiked)
+                }
+                .buttonStyle(.plain)
+                
+                if currentSong?.id == song.id {
+                    Button(action: onPauseButtonTap) {
+                        Image(systemName: isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                            .foregroundColor(.blue)
+                            .font(.system(size: 24))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.trailing, 0)
         }
-        .padding(.vertical, 6)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            onPlayTap()
-        }
-         
     }
 }
+
 
 #Preview {
     SongRowView(
         song: .preview,
         isLiked: true,
         onLikeTap: {},
-        onPlayTap: {},
+        onRowTap: {},
+        onPauseButtonTap: {},
         currentSong: .preview,
-       isPlaying: false
+        isPlaying: false
     )
     .padding()
 }
