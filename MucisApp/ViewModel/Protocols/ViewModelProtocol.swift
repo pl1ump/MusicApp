@@ -1,7 +1,7 @@
 import Foundation
 @MainActor
 
-protocol SearchSongViewModelProtocol: ObservableObject {
+protocol SearchSongViewModelProtocol: ObservableObject, SongRowActionsProtocol {
     
     var songs: [Song] { get }
     var isLoading: Bool { get }

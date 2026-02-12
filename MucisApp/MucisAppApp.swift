@@ -9,9 +9,13 @@ import SwiftUI
 
 @main
 struct MucisAppApp: App {
+    @StateObject private var player = PlayerService()
+    
+    private let repository: SongRepo = ITunesSongRepository(service: ITunesService())
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView(repository: repository)
+                .environmentObject(player)
         }
     }
 }
