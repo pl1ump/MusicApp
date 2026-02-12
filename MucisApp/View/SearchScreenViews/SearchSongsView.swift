@@ -33,13 +33,14 @@ struct SearchSongsView<ViewModel: SearchSongViewModelProtocol>: View {
 #Preview {
     let player = PlayerService()
     
-   return SearchSongsView(viewModel: SearchSongViewModel(repository: ITunesSongRepository(service: ITunesService()), player: player))
+    return SearchSongsView(viewModel: SearchSongViewModel(repository: ITunesSongRepository(service: ITunesService()), player: player))
         .environmentObject(player)
 }
 
 private extension SearchSongsView {
     var content: some View {
-        VStack {
+        VStack(spacing: 0) {
+            header
             searchTextField
             loadingView
             songsList
@@ -97,17 +98,31 @@ private extension SearchSongsView {
     @ViewBuilder
     var miniPlayer: some View {
         if let currentSong = player.currentSong, !isPlayerPresented {
-                    MiniPlayerView(
-                        artist: currentSong.artistName,
-                        track: currentSong.trackName,
-                        artWorkURL: currentSong.artworkURL(size: 60),
-                        isPlaying: player.isPlaying,
-                        currentTime: player.currentTime,
-                        duration: player.duration,
-                        onTap: { isPlayerPresented = true },
-                        onPlayPauseToggle: { player.togglePausePlay() }
-                    )
-                    .transition(.move(edge: .bottom))
-                }
+            MiniPlayerView(
+                artist: currentSong.artistName,
+                track: currentSong.trackName,
+                artWorkURL: currentSong.artworkURL(size: 60),
+                isPlaying: player.isPlaying,
+                currentTime: player.currentTime,
+                duration: player.duration,
+                onTap: { isPlayerPresented = true },
+                onPlayPauseToggle: { player.togglePausePlay() }
+            )
+            .transition(.move(edge: .bottom))
+        }
+    }
+}
+
+private extension SearchSongsView {
+    var header: some View {
+        VStack(spacing: 4) {
+            Text("Search Music")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal)
+        .padding(.top, 12)
+        .padding(.bottom, 4)
     }
 }
