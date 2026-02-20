@@ -32,8 +32,10 @@ struct SearchSongsView<ViewModel: SearchSongViewModelProtocol>: View {
 
 #Preview {
     let player = PlayerService()
+    let persistenceController = PersistenceController(inMemory: true)
+    let likedSongsStore = CoreDataLikedSongsStore(context: persistenceController.container.viewContext)
     
-    return SearchSongsView(viewModel: SearchSongViewModel(repository: ITunesSongRepository(service: ITunesService()), player: player))
+    return SearchSongsView(viewModel: SearchSongViewModel(repository: ITunesSongRepository(service: ITunesService(), likedSongsStore: likedSongsStore), player: player))
         .environmentObject(player)
 }
 

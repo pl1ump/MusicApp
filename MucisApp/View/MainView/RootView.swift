@@ -25,11 +25,12 @@ struct RootView: View {
 
 
 #Preview {
-    let repository = ITunesSongRepository(service: ITunesService())
+    let persistenceController = PersistenceController(inMemory: true)
+    let likedSongsStore = CoreDataLikedSongsStore(context: persistenceController.container.viewContext)
+    let repository = ITunesSongRepository(service: ITunesService(), likedSongsStore: likedSongsStore)
     let player = PlayerService()
     return RootView(repository: repository)
         .environmentObject(player)
     
 }
  
-

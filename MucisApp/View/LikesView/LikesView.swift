@@ -54,7 +54,9 @@ struct LikesView<ViewModel: LikesViewModelProtocol>: View {
 }
 
 #Preview {
-    let repository = ITunesSongRepository(service: ITunesService())
+    let persistenceController = PersistenceController(inMemory: true)
+    let likedSongsStore = CoreDataLikedSongsStore(context: persistenceController.container.viewContext)
+    let repository = ITunesSongRepository(service: ITunesService(), likedSongsStore: likedSongsStore)
     let player = PlayerService()
     return LikesView(viewModel: LikesViewModel(repository: repository, player: player))
         .environmentObject(player)
