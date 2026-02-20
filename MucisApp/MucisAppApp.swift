@@ -10,8 +10,15 @@ import SwiftUI
 @main
 struct MucisAppApp: App {
     @StateObject private var player = PlayerService()
+    private let repository: SongRepo
     
-    private let repository: SongRepo = ITunesSongRepository(service: ITunesService())
+    init() {
+        let persistenceController = PersistenceController.shared
+        let likedSongsStore = CoreDataLikedSongsStore(context: persistenceController.container.viewContext)
+
+        repository = ITunesSongRepository(service: ITunesService(), likedSongsStore: likedSongsStore)
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView(repository: repository)

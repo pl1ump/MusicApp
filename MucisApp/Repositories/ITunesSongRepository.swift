@@ -1,11 +1,12 @@
 import Foundation
 
 final class ITunesSongRepository: SongRepo {
-    private var likedSongs: [Song] = []
     private let service: ITunesServiceProtocol
+    private let likedSongsStore: LikedSongsStore
     
-    init(service: ITunesServiceProtocol) {
+    init(service: ITunesServiceProtocol, likedSongsStore: LikedSongsStore) {
         self.service = service
+        self.likedSongsStore = likedSongsStore
     }
     
     func searchSong(keyword: String) async throws -> [Song] {
@@ -13,24 +14,18 @@ final class ITunesSongRepository: SongRepo {
     }
     
     func like(song: Song) {
-        guard !likedSongs.contains(song) else {
-            return
-        }
-        likedSongs.append(song)
+        likedSongsStore.like(song: song)
     }
     
     func unlike(song: Song) {
-        likedSongs.removeAll() {$0.id == song.id}
+        likedSongsStore.unlike(trackId: song.id)
     }
     
     func isLiked(song: Song) -> Bool {
-            likedSongs.contains(song)
-        }
-    
-    func fetchLikedSongs() -> [Song] {
-        likedSongs
+        likedSongsStore.isLiked(trackId: song.id)
     }
     
-    
+    func fetchLikedSongs() -> [Song] {
+        likedSongsStore.fetchLikedSongs()
+    }
 }
-

@@ -33,6 +33,10 @@
 		F3FF3E9E2F34D76400C62606 /* PlayerControlling.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FF3E9D2F34D76400C62606 /* PlayerControlling.swift */; };
 		F3FF3EA02F35195E00C62606 /* MiniPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FF3E9F2F35195E00C62606 /* MiniPlayerView.swift */; };
 		F3FF3EA22F351D0600C62606 /* ArtWorkItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FF3EA12F351D0600C62606 /* ArtWorkItem.swift */; };
+		F40100012F40000100AAAA01 /* LikedSongsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40100022F40000100AAAA01 /* LikedSongsStore.swift */; };
+		F40100032F40000100AAAA01 /* LikedSongEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40100042F40000100AAAA01 /* LikedSongEntity.swift */; };
+		F40100052F40000100AAAA01 /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40100062F40000100AAAA01 /* PersistenceController.swift */; };
+		F40100072F40000100AAAA01 /* CoreDataLikedSongsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40100082F40000100AAAA01 /* CoreDataLikedSongsStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -63,6 +67,10 @@
 		F3FF3E9D2F34D76400C62606 /* PlayerControlling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControlling.swift; sourceTree = "<group>"; };
 		F3FF3E9F2F35195E00C62606 /* MiniPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayerView.swift; sourceTree = "<group>"; };
 		F3FF3EA12F351D0600C62606 /* ArtWorkItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtWorkItem.swift; sourceTree = "<group>"; };
+		F40100022F40000100AAAA01 /* LikedSongsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LikedSongsStore.swift; sourceTree = "<group>"; };
+		F40100042F40000100AAAA01 /* LikedSongEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LikedSongEntity.swift; sourceTree = "<group>"; };
+		F40100062F40000100AAAA01 /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
+		F40100082F40000100AAAA01 /* CoreDataLikedSongsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataLikedSongsStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -213,6 +221,7 @@
 			children = (
 				F3E1DAC62F2E205C00050EB6 /* PlayerManager */,
 				F3F5E8B72F2770F200256010 /* NetworkManager */,
+				F40100102F40000100AAAA01 /* Persistence */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -227,6 +236,17 @@
 				F3BF23922F2A5343008C0252 /* ITunesServiceProtocol.swift */,
 			);
 			path = NetworkManager;
+			sourceTree = "<group>";
+		};
+		F40100102F40000100AAAA01 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				F40100062F40000100AAAA01 /* PersistenceController.swift */,
+				F40100082F40000100AAAA01 /* CoreDataLikedSongsStore.swift */,
+				F40100022F40000100AAAA01 /* LikedSongsStore.swift */,
+				F40100042F40000100AAAA01 /* LikedSongEntity.swift */,
+			);
+			path = Persistence;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -300,13 +320,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				F3F5E8B92F27711E00256010 /* ITunesService.swift in Sources */,
+				F40100052F40000100AAAA01 /* PersistenceController.swift in Sources */,
 				F3BF23952F2A7D05008C0252 /* SearchSongViewModel.swift in Sources */,
 				F3D1D8532F28E83D0035B443 /* NetworkConfig.swift in Sources */,
+				F40100012F40000100AAAA01 /* LikedSongsStore.swift in Sources */,
 				F3F5E8BD2F2774D900256010 /* NetworkErrors.swift in Sources */,
 				F3A76DE32F251C81008D720F /* MucisAppApp.swift in Sources */,
 				F3E1DACB2F2E254400050EB6 /* PlayerService.swift in Sources */,
+				F40100032F40000100AAAA01 /* LikedSongEntity.swift in Sources */,
 				F3F5E8BB2F2773A600256010 /* AppModel.swift in Sources */,
 				F3502BF32F2B879D0082CC40 /* SearchSongsView.swift in Sources */,
+				F40100072F40000100AAAA01 /* CoreDataLikedSongsStore.swift in Sources */,
 				F3BF23902F2A5213008C0252 /* ITunesSongRepository.swift in Sources */,
 				F3502BF12F2B78EF0082CC40 /* ViewModelProtocol.swift in Sources */,
 				F31F5E1B2F3C01CF00717021 /* RootView.swift in Sources */,
