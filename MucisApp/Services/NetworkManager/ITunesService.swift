@@ -15,7 +15,12 @@ final class ITunesService: ITunesServiceProtocol {
         
         let request = try makeSearchRequest(endpoint: endpoint)
         let data = try await fetchData(with: request)
-        let decoded = try JSONDecoder().decode(ITunesSearchResponse.self, from: data)
+        let decoded: ITunesSearchResponse
+        do {
+            decoded = try JSONDecoder().decode(ITunesSearchResponse.self, from: data)
+        } catch {
+            throw NetworkError.decodingError(error)
+        }
         print("Received \(decoded.results.count) songs")
         return decoded.results
     }
@@ -64,6 +69,5 @@ final class ITunesService: ITunesServiceProtocol {
         
     }
 }
-
 
 

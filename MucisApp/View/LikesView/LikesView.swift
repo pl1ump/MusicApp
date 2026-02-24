@@ -37,6 +37,7 @@ struct LikesView<ViewModel: LikesViewModelProtocol>: View {
                     }
                 }, currentSong: player.currentSong , isPlaying: player.isPlaying)
             } .listStyle(.plain)
+            .accessibilityIdentifier("library_list")
             .onAppear {
                 viewModel.refresh()
             }

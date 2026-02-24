@@ -55,6 +55,7 @@ private extension SearchSongsView {
         TextField("Search song", text: $searchText)
             .textFieldStyle(.roundedBorder)
             .padding()
+            .accessibilityIdentifier("search_input")
             .onSubmit {
                 viewModel.search(keyword: searchText)
             }
@@ -105,6 +106,7 @@ private extension SearchSongsView {
             
         }
         .listStyle(.plain)
+        .accessibilityIdentifier("search_results_list")
     }
 }
 
