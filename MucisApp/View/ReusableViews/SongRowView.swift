@@ -32,6 +32,7 @@ struct SongRowView: View {
                 .padding(.vertical, 6)
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("song_row_\(song.id)")
           
             HStack(spacing: 12) {
                 Spacer()
@@ -43,6 +44,7 @@ struct SongRowView: View {
                         .animation(.easeInOut(duration: 0.2), value: isLiked)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("song_row_like_\(song.id)")
                 
                 if currentSong?.id == song.id {
                     Button(action: onPauseButtonTap) {
